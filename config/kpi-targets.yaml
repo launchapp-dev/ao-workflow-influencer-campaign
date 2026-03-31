@@ -1,0 +1,67 @@
+# KPI Targets and Benchmarks
+# Used by performance-analyst to evaluate campaign performance
+
+campaign_goals:
+  primary: "Drive new subscriber acquisitions for FreshBlend Morning Ritual Pack"
+  secondary:
+    - "Build brand awareness among target demographic"
+    - "Generate authentic UGC content asset library"
+
+target_kpis:
+  reach:
+    total_impressions: 5000000    # 5M total impressions across all influencers
+    unique_reach: 3000000         # 3M unique accounts reached
+  engagement:
+    total_engagements: 150000     # Likes + comments + shares + saves
+    blended_engagement_rate: 0.03 # 3% blended ER across all content
+    save_rate: 0.005              # 0.5% save rate (high-intent signal)
+  traffic:
+    link_clicks: 25000            # Clicks to freshblend.com
+    swipe_ups_or_link_taps: 15000
+  conversions:
+    new_subscribers: 1500         # Primary conversion event
+    promo_code_redemptions: 2000  # FRESH code uses
+    trial_to_paid_rate: 0.65      # 65% of free trials convert to paid
+  cost_efficiency:
+    target_cpe_usd: 0.50          # $0.50 max cost per engagement
+    target_cpa_usd: 50.00         # $50 max cost per acquisition
+    target_cpm_usd: 15.00         # $15 max cost per 1,000 impressions
+  roi:
+    target_emv_multiplier: 3.0    # EMV should be 3x the campaign spend
+    target_roas: 2.5              # $2.50 revenue per $1 spent (LTV model)
+
+emv_calculation:
+  # Earned Media Value = Total Impressions × Platform CPM / 1000
+  instagram_cpm: 9.00
+  tiktok_cpm: 6.50
+  youtube_cpm: 12.00
+
+ltv_assumptions:
+  # Used for ROAS and CPA calculations
+  average_subscription_duration_months: 8
+  average_monthly_revenue_per_subscriber: 38.00
+  ltv_per_subscriber: 304.00   # 8 months × $38
+  gross_margin: 0.55           # 55% gross margin
+
+performance_tiers:
+  influencer_scoring:
+    exceptional:
+      roas_threshold: 3.0
+      description: "Re-engage for next campaign, prioritize for exclusive deals"
+    strong:
+      roas_threshold: 2.0
+      description: "Solid performer, include in future campaigns"
+    acceptable:
+      roas_threshold: 1.0
+      description: "Break-even or better, evaluate for future use case by case"
+    underperforming:
+      roas_threshold: 0.5
+      description: "Below break-even but generated brand value — assess EMV"
+    poor:
+      roas_threshold: 0.0
+      description: "Did not justify investment — do not re-engage"
+
+reporting_windows:
+  immediate: "24 hours post-publish — initial engagement spike"
+  short_term: "7 days post-publish — organic reach plateau"
+  final: "30 days post-publish — all attributed conversions counted"

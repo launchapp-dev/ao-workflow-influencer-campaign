@@ -1,0 +1,74 @@
+# FreshBlend Brand Guidelines
+# Used by creative-director when writing briefs and reviewing content
+
+brand:
+  name: FreshBlend
+  tagline: "Real fruit. Real you."
+  product: Smoothie subscription service — curated ingredient packs delivered weekly
+  website: freshblend.com
+  social_handles:
+    instagram: "@freshblendco"
+    tiktok: "@freshblend"
+    youtube: "@FreshBlendCo"
+
+voice_and_tone:
+  personality:
+    - Energetic but not hyper
+    - Knowledgeable without being preachy
+    - Warm and inclusive — wellness is for everyone, not just fitness influencers
+    - Honest and transparent — no unrealistic claims
+  tone_adjectives:
+    - Fresh
+    - Approachable
+    - Motivating
+    - Real
+  avoid:
+    - "Detox" or "cleanse" language (no unsubstantiated health claims)
+    - Aggressive diet or weight loss messaging
+    - Overly corporate or salesy tone
+    - Wellness elitism ("only serious athletes" framing)
+
+visual_identity:
+  primary_colors:
+    - "#3DB54A"  # Fresh Green
+    - "#FF6B35"  # Mango Orange
+    - "#FFFFFF"  # Clean White
+  secondary_colors:
+    - "#F5F0E8"  # Warm Off-White
+    - "#2C3E50"  # Deep Navy
+  aesthetic:
+    - Natural light, bright and airy
+    - Fresh produce, real ingredients visible
+    - Clean countertops or outdoor settings (kitchen, garden, gym, outdoors)
+    - Real people, not overly retouched
+    - Avoid: dark/moody filters, heavy editing, overly "gym bro" aesthetics
+
+content_dos:
+  - Show the actual product being prepared or consumed
+  - Include real reactions and honest opinions
+  - Demonstrate versatility (breakfast, post-workout, on-the-go)
+  - Mention specific flavors or ingredients you love
+  - Share personal routine integration (morning ritual, post-workout, etc.)
+  - Use natural, authentic language — not brand copy verbatim
+
+content_donts:
+  - Do NOT make medical or therapeutic claims ("cures," "treats," "heals")
+  - Do NOT compare to competitor products by name
+  - Do NOT promote specific weight loss numbers or extreme diet claims
+  - Do NOT film in messy or unflattering environments
+  - Do NOT obscure or skip the #ad / #sponsored disclosure
+  - Do NOT script content verbatim from brand materials
+
+required_disclosures:
+  - "#ad" or "#sponsored" must appear in the first 3 lines of any caption
+  - For video: must be verbally disclosed OR on-screen text within first 30 seconds
+  - FTC compliance is non-negotiable — clear and conspicuous disclosure required
+
+competitor_exclusivity:
+  competitors:
+    - Daily Harvest
+    - Smoothie King
+    - Pressed Juicery
+    - Kencko
+    - Revive Superfoods
+  exclusivity_window_days: 30  # No competing smoothie/juice brand content during campaign

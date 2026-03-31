@@ -1,0 +1,97 @@
+# Campaign Brief: FreshBlend Q2 Smoothie Subscription Launch
+# This is the input for the talent-discovery phase
+
+brand:
+  name: FreshBlend
+  website: freshblend.com
+  description: >
+    FreshBlend is a DTC smoothie subscription service that delivers pre-portioned,
+    fresh-frozen smoothie ingredients weekly. Real whole fruits and vegetables,
+    no powders, no concentrates. Subscribers blend in 5 minutes with any liquid.
+  stage: Series A startup, 18 months post-launch
+  existing_audience: 85K Instagram followers, 42K TikTok, 12K YouTube
+
+campaign:
+  name: "FreshBlend — Feel Fresh Every Morning"
+  objective: Drive new subscriber acquisitions for the Morning Ritual Pack
+  secondary_objectives:
+    - Build brand awareness among target demographic
+    - Generate authentic UGC content asset library
+  launch_date: "2026-04-15"
+  campaign_window: "2026-04-15 to 2026-05-31"
+  hero_offer: "First week free with code FRESH"
+
+target_audience:
+  primary:
+    description: "Health-conscious millennials who want to eat better but are short on time"
+    age_range: [25, 38]
+    gender: all
+    location: United States (primary), Canada (secondary)
+    interests:
+      - Fitness and wellness
+      - Healthy cooking and meal prep
+      - Sustainability and clean eating
+      - Morning routines and productivity
+    pain_points:
+      - "I want to eat healthier but I don't have time to prep"
+      - "I always have good intentions at the grocery store but stuff goes bad"
+      - "Protein powders feel processed — I want REAL food"
+  secondary:
+    description: "Health-curious Gen Z consumers discovering wellness routines"
+    age_range: [20, 27]
+    lifestyle: College students, young professionals, gym-goers
+
+influencer_requirements:
+  total_influencers: 8  # Target 8 confirmed creators
+  tier_mix:
+    macro: 1      # 1 macro (500K+) for broad awareness
+    mid_tier: 3   # 3 mid-tier (50K-500K) for reach + engagement
+    micro: 3      # 3 micro (10K-50K) for high engagement and niche authority
+    nano: 1       # 1 nano (1K-10K) for authentic community influence
+
+  preferred_niches:
+    primary:
+      - Health and wellness
+      - Fitness and gym
+      - Food and recipes (healthy focus)
+      - Morning routines / productivity
+    secondary:
+      - Lifestyle (wellness-adjacent)
+      - Sustainable living
+      - Parenting and family health (bonus — healthy kids angle)
+
+  preferred_platforms:
+    - Instagram (primary)
+    - TikTok (strong secondary)
+    - YouTube (supplementary, for dedicated video or integration)
+
+  content_style_preferences:
+    - Authentic, day-in-the-life content
+    - Recipe and food prep style
+    - Morning routine / lifestyle integration
+    - NOT: over-produced brand ads, heavy gym supplements focus, extreme diet content
+
+  hard_requirements:
+    - Audience must be primarily US/Canada (60%+ North American)
+    - Must have posted wellness or food content in past 90 days
+    - Must not have active competitor partnerships (Daily Harvest, Smoothie King, etc.)
+    - Engagement rate at or above tier minimums (see brand-safety-criteria.yaml)
+
+  exclusions:
+    - Pure fitness/bodybuilding accounts (too niche, wrong audience tone)
+    - Accounts focused on weight loss or diet culture (brand does NOT want diet positioning)
+    - Accounts with primarily international audiences (APAC, LATAM)
+    - Accounts under 18 (adult audience only)
+
+budget_note: "Total influencer budget is $75,000. See config/budget-params.yaml for tier allocations."
+
+timeline:
+  talent_discovery_deadline: "2026-03-25"
+  vetting_complete: "2026-03-30"
+  deals_signed: "2026-04-05"
+  briefs_delivered: "2026-04-08"
+  content_creation_window: "2026-04-08 to 2026-04-12"
+  content_review_deadline: "2026-04-13"
+  campaign_goes_live: "2026-04-15"
+  campaign_ends: "2026-05-31"
+  performance_report_due: "2026-06-07"

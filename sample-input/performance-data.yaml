@@ -1,0 +1,201 @@
+# Simulated Post-Publish Performance Data
+# Reflects 30-day window after campaign go-live (2026-04-15 to 2026-05-15)
+# Used by performance-analyst phase
+
+reporting_window:
+  start: "2026-04-15"
+  end: "2026-05-15"
+  days: 30
+
+influencer_performance:
+  - influencer_id: influencer-001
+    name: "Sarah Chen"
+    handle: "@sarahfitlife"
+    platform: instagram
+    tier: micro
+    content_type: reel_plus_stories
+    deal_cost_usd: 1800
+
+    reel_metrics:
+      views: 84200
+      impressions: 91500
+      reach: 72300
+      likes: 4810
+      comments: 312
+      shares: 891
+      saves: 1640
+      engagement_rate: 0.0872  # (likes+comments+shares+saves) / impressions
+      link_clicks: 1820
+      swipe_ups: 0  # IG Reel
+      promo_code_uses: 142
+
+    stories_metrics:
+      views_per_story: [18400, 14200, 11600]
+      link_taps: 890
+      swipe_ups: 890
+      exits: 2100
+
+    conversions:
+      promo_code_redemptions: 142
+      attributed_subscriptions: 89    # 63% of redemptions converted
+      trial_to_paid_conversions: 58   # Estimated at 65% rate
+
+    notes: "Strong authentic performance. Save rate of 1.95% is exceptional — high-intent audience."
+
+  - influencer_id: influencer-002
+    name: "Marcus Williams"
+    handle: "@coach_marcus_fit"
+    platform: instagram_and_tiktok
+    tier: mid_tier
+    content_type: reel_plus_tiktok
+    deal_cost_usd: 9500
+
+    instagram_metrics:
+      views: 198400
+      impressions: 215000
+      reach: 162000
+      likes: 9200
+      comments: 1840
+      shares: 2100
+      saves: 3800
+      engagement_rate: 0.0786
+      link_clicks: 4200
+      promo_code_uses: 198
+
+    tiktok_metrics:
+      views: 412000
+      impressions: 430000
+      reach: 385000
+      likes: 31400
+      comments: 2840
+      shares: 8900
+      saves: 12400
+      engagement_rate: 0.1283  # TikTok typically higher
+      link_clicks: 6800
+      promo_code_uses: 347
+
+    conversions:
+      promo_code_redemptions: 545   # Combined Instagram + TikTok
+      attributed_subscriptions: 321
+      trial_to_paid_conversions: 209
+
+    notes: "TikTok dramatically outperformed Instagram. The 'bro culture' angle worked well on TikTok despite brand reservations. High comment volume."
+
+  - influencer_id: influencer-003
+    name: "Priya Nair"
+    handle: "@thegreenplate"
+    platform: instagram
+    tier: micro
+    content_type: reel_plus_carousel
+    deal_cost_usd: 2200
+
+    reel_metrics:
+      views: 62800
+      impressions: 71200
+      reach: 58900
+      likes: 3840
+      comments: 524
+      shares: 1120
+      saves: 2890
+      engagement_rate: 0.1151
+      link_clicks: 1940
+      promo_code_uses: 168
+
+    carousel_metrics:
+      impressions: 38400
+      reach: 31200
+      likes: 2140
+      comments: 298
+      shares: 640
+      saves: 1820
+      swipe_through_rate: 0.52
+      link_taps: 820
+
+    conversions:
+      promo_code_redemptions: 168
+      attributed_subscriptions: 112
+      trial_to_paid_conversions: 73
+
+    notes: "Highest engagement rate of all micro influencers. Skeptic-to-convert narrative resonated strongly — comments section full of 'I was also skeptical' responses."
+
+  # Additional influencers (5 more in full campaign — shown as summary)
+  - influencer_id: influencer-004
+    name: "Olivia Torres"
+    handle: "@oliviaeats"
+    platform: instagram
+    tier: mid_tier
+    deal_cost_usd: 6800
+    summary_metrics:
+      total_impressions: 245000
+      total_engagements: 15200
+      engagement_rate: 0.0620
+      total_link_clicks: 3800
+      promo_code_redemptions: 210
+      attributed_subscriptions: 140
+
+  - influencer_id: influencer-005
+    name: "Jake Holbrook"
+    handle: "@jakeholbrook"
+    platform: instagram_and_youtube
+    tier: macro
+    deal_cost_usd: 22000
+    summary_metrics:
+      total_impressions: 1240000
+      total_engagements: 48600
+      engagement_rate: 0.0392
+      total_link_clicks: 12400
+      promo_code_redemptions: 480
+      attributed_subscriptions: 312
+
+  - influencer_id: influencer-006
+    name: "Dana Kim"
+    handle: "@danavibrant"
+    platform: tiktok
+    tier: mid_tier
+    deal_cost_usd: 7200
+    summary_metrics:
+      total_impressions: 528000
+      total_engagements: 61400
+      engagement_rate: 0.1163
+      total_link_clicks: 8900
+      promo_code_redemptions: 392
+      attributed_subscriptions: 248
+
+  - influencer_id: influencer-007
+    name: "Chris and Melissa Park"
+    handle: "@theparkfamily"
+    platform: instagram
+    tier: micro
+    deal_cost_usd: 1400
+    summary_metrics:
+      total_impressions: 24800
+      total_engagements: 3120
+      engagement_rate: 0.1258
+      total_link_clicks: 680
+      promo_code_redemptions: 54
+      attributed_subscriptions: 38
+
+  - influencer_id: influencer-008
+    name: "Zoe Brennan"
+    handle: "@zoeonthemove"
+    platform: instagram
+    tier: nano
+    deal_cost_usd: 450
+    summary_metrics:
+      total_impressions: 8900
+      total_engagements: 1240
+      engagement_rate: 0.1393
+      total_link_clicks: 290
+      promo_code_redemptions: 28
+      attributed_subscriptions: 19
+
+campaign_totals:
+  total_spend_usd: 51350   # Under $75K budget — 5 influencers fully tracked
+  total_impressions: 3158200
+  total_engagements: 213846
+  blended_engagement_rate: 0.0677
+  total_link_clicks: 41520
+  total_promo_code_redemptions: 2162
+  total_attributed_subscriptions: 1339
+  estimated_trial_to_paid: 870   # ~65% conversion rate
+  notes: "Campaign ran under budget. 3 influencers negotiated packages below benchmarks. Performance significantly exceeded impression targets."

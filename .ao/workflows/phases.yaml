@@ -1,0 +1,213 @@
+phases:
+  talent-discovery:
+    mode: agent
+    agent: talent-scout
+    directive: |
+      Read sample-input/campaign-brief.yaml to understand the brand, campaign goals, target audience,
+      and influencer requirements.
+
+      Discover 8-12 influencer candidates across tiers:
+      1. Identify 2-3 macro influencers (500K+ followers) for reach
+      2. Identify 3-4 mid-tier influencers (50K-500K) for balanced reach + engagement
+      3. Identify 2-3 micro influencers (10K-50K) for high engagement and niche authority
+      4. Identify 1-2 nano influencers (1K-10K) for authentic community influence
+
+      For each influencer, profile:
+      - Platform, handle, estimated followers, engagement rate
+      - Content style and typical formats
+      - Audience demographics (age, gender, location, interests)
+      - Relevance score (1-10) with rationale for brand fit
+
+      Write output/influencer-roster.yaml with the structured roster.
+      Write output/discovery-report.md with your research methodology and strategic recommendations.
+
+      Be realistic about the influencer landscape for this vertical.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  brand-safety-vetting:
+    mode: agent
+    agent: vetting-analyst
+    directive: |
+      Read output/influencer-roster.yaml and config/brand-safety-criteria.yaml.
+
+      Use sequential-thinking to systematically evaluate each influencer candidate.
+
+      For each influencer, assess:
+      1. Engagement authenticity — signs of fake followers or engagement manipulation
+      2. Content history — past content that could conflict with brand values
+      3. Audience quality — bot percentage, geographic and demographic relevance
+      4. Controversy risk — past incidents, polarizing content, brand safety red flags
+      5. Competitor conflicts — existing partnerships with competing brands
+
+      Apply the criteria from config/brand-safety-criteria.yaml as your evaluation framework.
+
+      Write output/vetted-roster.yaml — only influencers who PASS vetting, with safety scores.
+      Write output/vetting-report.md — detailed analysis of ALL influencers (approved and rejected).
+
+      Output your verdict on the FINAL line:
+      {"verdict": "advance", "reasoning": "..."} — if enough influencers passed for a viable campaign
+      {"verdict": "reject", "reasoning": "..."} — if too few passed and discovery needs to broaden
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  negotiate-terms:
+    mode: agent
+    agent: deal-negotiator
+    directive: |
+      Read these files:
+      - output/vetted-roster.yaml — approved influencers and their profiles
+      - config/budget-params.yaml — total campaign budget and tier allocation targets
+      - config/rate-benchmarks.yaml — industry rate benchmarks by tier, platform, and content format
+
+      Use sequential-thinking to optimize the budget allocation strategy.
+
+      For each approved influencer, structure a complete deal:
+      1. Compensation — flat fee and/or performance bonus, justified by tier and benchmarks
+      2. Deliverables — exact post count, formats, platforms, and content requirements
+      3. Usage rights — organic only vs. paid amplification, duration, platforms covered
+      4. Exclusivity — competitor exclusivity window and scope (if applicable)
+      5. Timeline — content creation deadline, review window, posting schedule
+      6. Payment terms — milestone structure
+
+      Ensure total budget across all deals stays within the allocation in config/budget-params.yaml.
+
+      Write output/deal-terms.yaml — structured deal terms per influencer.
+      Write output/negotiation-strategy.md — rationale for budget allocation and deal structures.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  create-briefs:
+    mode: agent
+    agent: creative-director
+    directive: |
+      Read these files:
+      - output/deal-terms.yaml — who is confirmed and what they're delivering
+      - config/brand-guidelines.yaml — brand voice, visual identity, do's/don'ts
+      - config/campaign-messaging.yaml — key messages, hashtags, campaign theme, required disclosures
+      - output/revision-feedback.md — if it exists, incorporate ALL feedback into revised briefs
+
+      Use templates/creative-brief-template.md as the structure for each brief.
+
+      Create an individualized creative brief for each confirmed influencer:
+      1. Campaign overview and brand context (consistent across all briefs)
+      2. Key messages — framed as talking points, NOT scripts
+      3. Content requirements — format, length, product placement, hashtags
+      4. Required disclosures — FTC compliance (#ad, #sponsored, clear and visible)
+      5. Do's and don'ts — tailored to this creator's content style
+      6. Reference examples — content similar to what you want, from their own feed if possible
+      7. Timeline — creation, review, and posting deadlines from deal-terms.yaml
+
+      Write one brief per influencer to output/creative-briefs/<influencer-id>.md.
+      Write output/brief-summary.yaml — overview of all briefs with status.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  content-review:
+    mode: agent
+    agent: creative-director
+    directive: |
+      Review simulated influencer content submissions against their creative briefs.
+
+      Read these files:
+      - output/creative-briefs/ — the briefs each influencer was given
+      - config/brand-guidelines.yaml — brand standards
+      - sample-input/content-submissions/ — simulated content from each influencer
+
+      For each submission, evaluate:
+      1. Brief compliance — does the content deliver all required elements?
+      2. Key message inclusion — are brand messages present (even if paraphrased)?
+      3. FTC disclosure — is #ad or #sponsored clearly visible and compliant?
+      4. Brand safety — nothing that could embarrass the brand
+      5. Production quality — meets the creator's usual standard
+      6. Authenticity — does it feel genuine for this creator, or overly scripted?
+
+      If revising: write detailed per-influencer feedback to output/revision-feedback.md
+        - Specify exactly what needs to change for each influencer
+        - Acknowledge what's working well
+        - Give concrete direction (not just "make it better")
+
+      If advancing: write output/approved-content.yaml — log of all approved content with details.
+
+      Output your verdict on the FINAL line:
+      {"verdict": "advance", "reasoning": "All content approved for publish"}
+      {"verdict": "revise", "reasoning": "Issues found, details in revision-feedback.md"}
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  track-performance:
+    mode: agent
+    agent: performance-analyst
+    directive: |
+      Read these files:
+      - output/approved-content.yaml — what was published and by whom
+      - sample-input/performance-data.yaml — simulated post-publish metrics
+      - output/deal-terms.yaml — compensation data for ROI calculation
+      - config/kpi-targets.yaml — target benchmarks to evaluate against
+
+      Use sequential-thinking to work through the performance analysis systematically.
+
+      Calculate per influencer:
+      1. Reach metrics — impressions, unique views
+      2. Engagement metrics — likes, comments, shares, saves, engagement rate
+      3. Traffic metrics — link clicks, swipe-ups, profile visits
+      4. Conversion metrics — tracked conversions (purchases, sign-ups)
+      5. Cost metrics — CPE, CPA, CPM
+      6. EMV — earned media value
+      7. ROI — (value generated - cost) / cost
+
+      Also analyze:
+      - Influencer rankings by ROI (best to worst)
+      - Platform performance comparison
+      - Content format effectiveness
+      - Audience response quality (sentiment, save rate)
+
+      Write output/performance-tracker.yaml — structured metrics per influencer.
+      Write output/performance-insights.md — narrative analysis with rankings and recommendations.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  compile-report:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/compile-report.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    directive: |
+      Assemble all campaign outputs into a clean campaign report package.
+
+  wrap-report:
+    mode: agent
+    agent: campaign-reporter
+    directive: |
+      Read all files in output/campaign-report/ for source data.
+      Use templates/wrap-report-template.md for the report structure.
+
+      Generate the executive campaign wrap report covering:
+      1. Executive Summary — goal, spend, ROI, headline result
+      2. Campaign Overview — influencers, content, platforms, timeline
+      3. Performance Highlights — top 3 wins with specific numbers
+      4. ROI Analysis — total EMV, conversions, blended CPA, ROAS
+      5. Influencer Scorecard — ranked table with key metrics per influencer
+      6. Platform Breakdown — which platforms delivered and why
+      7. Content Analysis — which formats and angles resonated most
+      8. Lessons Learned — what worked, what didn't, why
+      9. Recommendations — who to re-engage, what to change next campaign
+      10. Appendix — full data tables
+
+      Write the final report to output/campaign-wrap-report.md.
+      Make it polished enough to present to the CMO.
+    capabilities:
+      mutates_state: true
+      writes_files: true

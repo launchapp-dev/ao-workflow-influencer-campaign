@@ -1,0 +1,46 @@
+default_workflow_ref: run-influencer-campaign
+
+workflows:
+  - id: run-influencer-campaign
+    name: "Full Influencer Campaign Pipeline"
+    description: >
+      End-to-end influencer campaign: talent discovery → brand safety vetting (gate) →
+      deal negotiation → creative briefs → content review (with rework loop) →
+      performance tracking → report compilation → executive wrap report.
+    phases:
+      - talent-discovery
+      - brand-safety-vetting:
+          on_verdict:
+            reject:
+              target: talent-discovery
+          max_rework_attempts: 2
+      - negotiate-terms
+      - create-briefs
+      - content-review:
+          on_verdict:
+            revise:
+              target: create-briefs
+          max_rework_attempts: 3
+      - track-performance
+      - compile-report
+      - wrap-report
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: quick-discovery
+    name: "Quick Talent Discovery"
+    description: >
+      Discovery + vetting only — scout and vet influencers for a campaign without
+      committing to deals. Useful for talent pipeline building.
+    phases:
+      - talent-discovery
+      - brand-safety-vetting:
+          on_verdict:
+            reject:
+              target: talent-discovery
+          max_rework_attempts: 2

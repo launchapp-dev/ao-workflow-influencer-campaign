@@ -1,0 +1,5 @@
+schedules:
+  - id: weekly-campaign-run
+    cron: "0 9 * * 1"
+    workflow_ref: run-influencer-campaign
+    enabled: true

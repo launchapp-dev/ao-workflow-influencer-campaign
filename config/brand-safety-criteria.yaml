@@ -1,0 +1,78 @@
+# Brand Safety Vetting Criteria
+# Used by vetting-analyst to evaluate influencer candidates
+
+minimum_thresholds:
+  engagement_rate:
+    nano: 0.05        # 5% minimum for nano (1K–10K)
+    micro: 0.035      # 3.5% minimum for micro (10K–50K)
+    mid_tier: 0.02    # 2% minimum for mid-tier (50K–500K)
+    macro: 0.015      # 1.5% minimum for macro (500K+)
+  brand_safety_score: 7   # Out of 10 — must score 7+ to advance
+  audience_authenticity: 0.80  # At least 80% estimated real followers
+
+hard_rejection_criteria:
+  # Any of these = immediate reject, no exceptions
+  - past_promotion_of: [tobacco, vaping, gambling, MLM schemes, crypto pump-and-dump]
+  - content_involving: [explicit sexual content, violence glorification, hate speech]
+  - recent_controversy: true  # Major public controversy in past 12 months
+  - competitor_active_partnership: true  # Currently active deal with a direct competitor
+
+engagement_authenticity_red_flags:
+  follower_spikes:
+    threshold_percent: 20   # Sudden 20%+ follower spike without viral content = flag
+    lookback_days: 90
+  comment_quality:
+    generic_ratio_threshold: 0.40  # >40% generic/emoji-only comments = flag
+    examples_of_generic: ["Great post!", "Amazing! 🔥", "Love this ❤️", "👏👏👏", "Follow me!"]
+  follow_unfollow_pattern:
+    description: "Rapid follow/unfollow cycling to inflate follower count"
+    flag: true
+  engagement_pods:
+    description: "Coordinated groups exchanging likes/comments to boost engagement artificially"
+    flag: true
+
+content_history_screening:
+  lookback_months: 24  # Review last 24 months of content
+  red_flag_topics:
+    - extreme diet culture (promotion of harmful restriction)
+    - fitness misinformation (dangerous supplements, pseudoscience)
+    - body shaming (self or directed at others)
+    - political polarization (strong partisan political content)
+    - conspiracy theories or anti-science content
+    - undisclosed paid partnerships (missed FTC disclosures in the past)
+    - brand safety incidents (content that went viral for wrong reasons)
+  yellow_flag_topics:
+    # These don't auto-reject but reduce score
+    - heavy alcohol promotion
+    - extreme sports without safety messaging
+    - controversial dietary approaches (keto evangelism, carnivore, etc.)
+
+audience_quality_criteria:
+  geographic_fit:
+    target_markets: [US, Canada, UK, Australia]
+    minimum_target_market_percentage: 0.60  # At least 60% of audience in target markets
+  demographic_fit:
+    target_age_range: [18, 40]
+    minimum_target_age_percentage: 0.55  # At least 55% in target age range
+  bot_percentage:
+    max_acceptable: 0.15  # Maximum 15% estimated bot/inactive followers
+
+scoring_guide:
+  10: Exemplary — no concerns, ideal brand fit, highly authentic audience
+  9:  Excellent — minor yellow flags only, strong fit
+  8:  Good — one moderate concern but overall strong
+  7:  Acceptable — passes minimum bar, proceed with awareness
+  6:  Borderline — recommend monitoring, only use if roster is thin
+  5:  Below threshold — do not advance
+  1-4: Reject — significant concerns
+
+vetting_output_format:
+  per_influencer:
+    - influencer_id
+    - engagement_authenticity_score: (0.0–1.0)
+    - audience_quality_score: (0.0–1.0)
+    - content_history_rating: (clean/yellow_flags/red_flags)
+    - brand_safety_score: (1–10)
+    - recommendation: (approve/flag/reject)
+    - reasoning: (specific evidence for the recommendation)
+    - concerns: (list of specific concerns if any)

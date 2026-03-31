@@ -1,0 +1,71 @@
+# Campaign Messaging Guide
+# Used by creative-director when writing briefs
+
+campaign:
+  name: "FreshBlend — Feel Fresh Every Morning"
+  theme: "Real ingredients, real results, real you"
+  launch_date: "2026-04-15"
+  campaign_window: "2026-04-15 to 2026-05-31"
+  target_audience: "Health-conscious millennials and Gen Z (ages 22-38) who want to eat better but struggle with time"
+
+hero_product:
+  name: "FreshBlend Morning Ritual Pack"
+  description: "Weekly delivery of pre-portioned, fresh-frozen smoothie ingredients. Add liquid, blend, done. No prep, no waste."
+  key_differentiators:
+    - "Real whole fruits and vegetables — not powder, not concentrate"
+    - "Delivered frozen at peak freshness"
+    - "5-minute morning routine"
+    - "First week free with code FRESH"
+  price_point: "$8.99 per smoothie (minimum 8/week subscription)"
+  offer: "FRESH — First week free for new subscribers"
+
+key_messages:
+  primary: "You can eat well without spending an hour on meal prep — FreshBlend makes real, whole-ingredient smoothies effortless."
+  supporting:
+    - "Real fruits and vegetables, flash-frozen at peak ripeness. No powders, no concentrates."
+    - "5 minutes from freezer to fresh. Perfect for actual people with actual mornings."
+    - "Skip the produce aisle guessing game. Every ingredient pre-portioned, every week."
+    - "Sustainable — resealable, compostable bags. Less food waste, more good mornings."
+  proof_points:
+    - "80+ unique smoothie combinations"
+    - "No artificial flavors, colors, or preservatives"
+    - "Ships to all 50 states"
+
+talking_points_by_content_style:
+  fitness_gym:
+    - "Post-workout recovery smoothie that actually fuels you"
+    - "Real protein sources (spinach, banana, hemp seeds) — not a powder drink"
+    - "Fuel your training with real food, not processed supplements"
+  lifestyle_wellness:
+    - "The morning ritual that sets the tone for your whole day"
+    - "What I put in my body matters — so I stopped cutting corners"
+    - "My 5-minute wellness non-negotiable"
+  food_recipe:
+    - "Show the unboxing and preparation — the visual of real ingredients matters"
+    - "Create a 'what I ate this week' using FreshBlend as the hero breakfast"
+    - "The satisfying crunch of opening a fresh pack, beautiful colors of real produce"
+  parenting_family:
+    - "Getting real fruits and veggies into kids without the battle"
+    - "My family's new morning routine — everyone loves it, even the picky one"
+
+required_elements:
+  must_include:
+    - Product shown in use (blending, drinking, or both)
+    - Promo code FRESH mentioned verbally or in caption
+    - Link to freshblend.com (swipe up, link in bio, or overlay)
+    - FTC disclosure: "#ad" or "#sponsored" in first 3 lines of caption
+  hashtags:
+    required: ["#FreshBlend", "#ad"]
+    optional: ["#RealIngredients", "#MorningRitual", "#HealthyMorning", "#SmoothieLife"]
+
+tone_reminders:
+  - "This is NOT a diet product and should NOT be positioned as one"
+  - "Wellness, not weight loss — focus on how it FEELS, not how it looks"
+  - "Authentic > polished. A genuine reaction beats a perfect script."
+  - "Show your REAL morning routine — messy counter, sleepy face, all of it"
+
+content_format_preferences:
+  instagram_reels: "30-60 seconds, show prep-to-drink journey"
+  instagram_stories: "3-5 slide series: unboxing → prep → result + code"
+  tiktok: "60-90 seconds, 'morning routine' or 'what I eat' format"
+  youtube: "2-5 minute dedicated OR 45-90 second integration in existing content"

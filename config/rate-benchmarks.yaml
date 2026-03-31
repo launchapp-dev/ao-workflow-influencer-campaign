@@ -1,0 +1,66 @@
+# Industry Rate Benchmarks
+# Source: Influencer Marketing Hub, Creator.co 2024 benchmarks
+# Used by deal-negotiator for fair rate assessment
+
+# Rates are per post (single piece of content)
+# These are BENCHMARKS — actual rates vary by creator, niche, and market conditions
+
+instagram:
+  static_post:
+    nano:      { min: 50,    max: 300,   median: 150   }
+    micro:     { min: 300,   max: 1500,  median: 700   }
+    mid_tier:  { min: 1500,  max: 8000,  median: 4000  }
+    macro:     { min: 8000,  max: 50000, median: 20000 }
+  reel:
+    nano:      { min: 75,    max: 400,   median: 200   }
+    micro:     { min: 400,   max: 2000,  median: 900   }
+    mid_tier:  { min: 2000,  max: 12000, median: 6000  }
+    macro:     { min: 12000, max: 75000, median: 30000 }
+  story_set:   # 3-5 stories as a set
+    nano:      { min: 30,    max: 150,   median: 75    }
+    micro:     { min: 150,   max: 750,   median: 350   }
+    mid_tier:  { min: 750,   max: 4000,  median: 2000  }
+    macro:     { min: 4000,  max: 25000, median: 10000 }
+
+tiktok:
+  video:
+    nano:      { min: 50,    max: 350,   median: 175   }
+    micro:     { min: 350,   max: 2000,  median: 1000  }
+    mid_tier:  { min: 2000,  max: 15000, median: 7500  }
+    macro:     { min: 15000, max: 80000, median: 35000 }
+
+youtube:
+  dedicated_video:  # Full video about brand
+    nano:      { min: 200,   max: 1000,  median: 500   }
+    micro:     { min: 1000,  max: 5000,  median: 2500  }
+    mid_tier:  { min: 5000,  max: 25000, median: 12000 }
+    macro:     { min: 25000, max: 150000, median: 60000 }
+  integration:  # Brand mention within existing content
+    nano:      { min: 100,   max: 500,   median: 250   }
+    micro:     { min: 500,   max: 2500,  median: 1200  }
+    mid_tier:  { min: 2500,  max: 12000, median: 6000  }
+    macro:     { min: 12000, max: 75000, median: 30000 }
+
+package_discounts:
+  # Discount when buying multiple posts
+  two_posts: 0.10   # 10% off total
+  three_posts: 0.15 # 15% off total
+  five_plus: 0.20   # 20% off total
+
+wellness_niche_premium:
+  # Wellness/fitness influencers command a premium due to high CPG engagement
+  multiplier: 1.15  # Expect 15% above baseline benchmarks
+
+negotiation_guidance:
+  - "Start at 15-20% below median for first offer"
+  - "Nano/micro creators often have more flexibility — they value exposure and relationships"
+  - "Macro influencers have agents — expect 2-3 rounds and less flexibility"
+  - "Prioritize package deals: 3 posts > 1 post for relationship building and algorithm benefit"
+  - "Usage rights for paid amplification adds 25-50% to the base rate"
+  - "Always secure performance bonus structure upfront — harder to add after deal is signed"
+
+emv_benchmarks:
+  # Earned Media Value benchmark CPM by platform (used in ROI calculation)
+  instagram: 9.00    # $9 per 1,000 impressions
+  tiktok: 6.50       # $6.50 per 1,000 views
+  youtube: 12.00     # $12 per 1,000 views
